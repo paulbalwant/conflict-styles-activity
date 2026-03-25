@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conflict Management Styles — Classroom Activity</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --navy-light: #243d73;
+    --gold: #c9983a;
+    --gold-light: #e8b95a;
+    --cream: #f7f3ec;
+    --cream-dark: #ede7db;
+    --text: #1c1c2e;
+    --text-muted: #5a5a72;
+    --white: #ffffff;
+    --green: #2d6a4f;
+    --green-light: #e8f5ee;
+    --red: #8b2c2c;
+    --red-light: #faeaea;
+    --border: #d4ccc0;
+    --shadow: 0 4px 24px rgba(15,31,61,0.10);
+    --shadow-lg: 0 8px 40px rgba(15,31,61,0.16);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 2rem 2.5rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; }
+  .course-tag {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  header p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+  }
+
+  /* ─── TABS ─── */
+  .tab-bar {
+    background: var(--navy-mid);
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+  .tab-btn {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: rgba(255,255,255,0.55);
+    background: none;
+    border: none;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: rgba(255,255,255,0.85); }
+  .tab-btn.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+  .tab-num {
+    display: inline-block;
+    background: rgba(201,152,58,0.2);
+    color: var(--gold-light);
+    border-radius: 50%;
+    width: 1.4em;
+    height: 1.4em;
+    text-align: center;
+    line-height: 1.4em;
+    font-size: 0.8em;
+    margin-right: 0.4em;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .tab-wrapper {
+    background: var(--navy-mid);
+    border-bottom: 1px solid var(--navy-light);
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 2rem 2.2rem;
+    margin-bottom: 1.8rem;
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .card-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--cream-dark);
+    padding-bottom: 0.9rem;
+  }
+
+  /* ─── SELF-ASSESSMENT ─── */
+  .sa-intro {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.8rem;
+  }
+  .sa-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .sa-intro p { font-size: 0.92rem; color: rgba(255,255,255,0.8); }
+
+  .question-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .question-item:last-child { border-bottom: none; }
+  .q-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .q-num {
+    font-weight: 700;
+    color: var(--navy);
+    margin-right: 0.3em;
+  }
+  .likert-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .likert-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-style: italic;
+    min-width: 80px;
+  }
+  .likert-label.right { text-align: right; }
+  .likert-options {
+    display: flex;
+    gap: 0.3rem;
+    flex: 1;
+    justify-content: center;
+  }
+  .likert-opt input[type="radio"] { display: none; }
+  .likert-opt label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    cursor: pointer;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .likert-opt label:hover { background: var(--cream); }
+  .likert-opt .dot {
+    width: 30px; height: 30px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all 0.18s;
+    background: var(--white);
+  }
+  .likert-opt input:checked + label .dot {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(15,31,61,0.25);
+  }
+  .likert-opt .val-label {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  /* ─── SUBMIT BTN ─── */
+  .btn-primary {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 0.85rem 2.2rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+
+  .btn-secondary {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    border-radius: 8px;
+    padding: 0.65rem 1.6rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--navy); color: var(--white); }
+
+  /* ─── RESULTS ─── */
+  #sa-results { display: none; }
+  #sa-results.visible { display: block; }
+
+  .results-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.8rem 2.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .results-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+  .results-header p { font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic; }
+
+  .dominant-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    margin-top: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Chart */
+  .chart-container {
+    padding: 1.2rem 0 0.5rem;
+  }
+  .chart-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .bar-label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--navy);
+    width: 120px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: var(--cream-dark);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-right: 8px;
+    justify-content: flex-end;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    transition: width 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    min-width: 30px;
+  }
+  .bar-score {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--navy);
+    width: 36px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  /* Style interpretations */
+  #matrix-wrap svg { width: 100%; height: auto; display: block; }
+
+  .style-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 600px) { .style-cards-grid { grid-template-columns: 1fr; } }
+  .style-card {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .style-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--border);
+    transition: background 0.25s;
+  }
+  .style-card.dominant {
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(15,31,61,0.13);
+    transform: translateY(-2px);
+  }
+  .style-card.dominant::before { background: var(--card-accent, #888); }
+  .style-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .dominant-star { color: var(--gold); font-size: 0.85rem; }
+  .style-card-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.55; }
+  .style-score-chip {
+    margin-left: auto;
+    background: var(--cream-dark);
+    border-radius: 12px;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .style-card.dominant .style-score-chip {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* ─── SCENARIOS ─── */
+  .scen-intro {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.8rem;
+  }
+  .scen-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .scen-intro p { font-size: 0.92rem; color: rgba(255,255,255,0.8); }
+
+  .scenario-nav {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .scen-nav-btn {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    background: var(--white);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .scen-nav-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .scen-nav-btn.completed { border-color: var(--green); color: var(--green); background: var(--green-light); }
+  .scen-nav-btn.completed.active { background: var(--green); color: var(--white); }
+
+  .scenario-panel { display: none; }
+  .scenario-panel.active { display: block; }
+
+  .setting-box {
+    background: var(--cream);
+    border-left: 4px solid var(--navy-light);
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .setting-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .alternatives-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+
+  .alt-option {
+    display: flex;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s;
+    align-items: flex-start;
+  }
+  .alt-option:hover { border-color: var(--navy-light); background: var(--cream); }
+  .alt-option.selected { border-color: var(--navy); background: rgba(15,31,61,0.04); }
+  .alt-option.disabled { cursor: default; pointer-events: none; }
+  .alt-radio {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 3px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.18s;
+  }
+  .alt-option.selected .alt-radio {
+    border-color: var(--navy);
+    background: var(--navy);
+  }
+  .alt-option.selected .alt-radio::after {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--white);
+  }
+  .alt-text { font-size: 0.92rem; line-height: 1.5; }
+  .alt-rank { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; font-style: italic; }
+
+  /* choice labels */
+  .choice-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    letter-spacing: 0.04em;
+  }
+  .badge-1st { background: var(--navy); color: var(--white); }
+  .badge-2nd { background: var(--cream-dark); color: var(--navy); }
+
+  /* ─── ANSWER REVEAL ─── */
+  .answer-reveal {
+    display: none;
+    margin-top: 1.5rem;
+    border-top: 2px solid var(--cream-dark);
+    padding-top: 1.2rem;
+    animation: fadeSlideIn 0.4s ease;
+  }
+  .answer-reveal.visible { display: block; }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .answer-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .answer-icon { font-size: 1.3rem; }
+  .answer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .answer-correct {
+    background: var(--green-light);
+    border: 1.5px solid var(--green);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .answer-correct-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.2rem;
+  }
+  .answer-correct-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .answer-rationale {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .rationale-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .factor-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+  .factor-tag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    background: var(--cream-dark);
+    border-radius: 20px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .scen-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .progress-text { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+  /* ─── PROGRESS BAR ─── */
+  .sa-progress-wrap {
+    margin-bottom: 1.5rem;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .progress-info { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+  .progress-bar { background: var(--cream-dark); border-radius: 4px; height: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 650px) {
+    main { padding: 1.2rem 1rem 3rem; }
+    .card { padding: 1.3rem 1.2rem; }
+    .tab-bar { padding: 0 0.8rem; }
+    .likert-label { display: none; }
+    .bar-label { width: 90px; font-size: 0.8rem; }
+  }
+
+  /* ─── COMPLETION BANNER ─── */
+  .completion-banner {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    display: none;
+  }
+  .completion-banner.visible { display: block; }
+  .completion-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .completion-banner p { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+
+  /* ─── STYLE LABEL PILL (shown post-submit on each alt) ─── */
+  .alt-style-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    border: 1.5px solid currentColor;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    opacity: 0;
+    transition: opacity 0.3s 0.15s;
+  }
+  .revealed .alt-style-pill { opacity: 1; }
+
+  /* ─── YOUR CHOICES COMPARISON BOX ─── */
+  .your-choices-box {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .your-choices-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+  .your-choices-rows { display: flex; flex-direction: column; gap: 0.4rem; }
+  .your-choice-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .your-choice-rank {
+    font-size: 0.72rem;
+    font-weight: 700;
+    width: 70px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .your-choice-style {
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .your-choice-altnum {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .match-icon { font-size: 0.95rem; margin-left: auto; }
+
+  /* ─── TOOLTIP LEGEND ─── */
+  .score-legend {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--cream-dark);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="course-tag">Organizational Behaviour — MGMT 2008</div>
+    <h1>Conflict Management Styles</h1>
+    <p>A two-part classroom activity: personal style assessment &amp; situational scenarios</p>
+  </div>
+</header>
+
+<div class="tab-wrapper">
+  <div class="tab-bar" style="max-width:900px;margin:0 auto;">
+    <button class="tab-btn active" onclick="switchTab('sa')" id="tab-sa">
+      <span class="tab-num">1</span> Self-Assessment
+    </button>
+    <button class="tab-btn" onclick="switchTab('scen')" id="tab-scen">
+      <span class="tab-num">2</span> Conflict Scenarios
+    </button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════════
+     TAB 1 — SELF-ASSESSMENT
+══════════════════════════════════════════════ -->
+<div class="tab-panel active" id="panel-sa">
+
+  <div class="sa-intro">
+    <h2>Purpose &amp; Instructions</h2>
+    <p>This instrument helps you identify your <em>preferred</em> conflict management style — the approach you naturally tend to use when handling disagreements. Read each statement and select how often you engaged in that behaviour over the past six months.</p>
+  </div>
+
+  <div class="sa-progress-wrap" id="sa-progress-wrap">
+    <div class="progress-info">
+      <span>Progress</span>
+      <span id="sa-progress-count">0 / 20 answered</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="sa-progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Conflict Handling Style Scale</div>
+    <div class="card-subtitle">For each item, select: 1 = Rarely/Never &nbsp;·&nbsp; 2 = Seldom &nbsp;·&nbsp; 3 = Sometimes &nbsp;·&nbsp; 4 = Often &nbsp;·&nbsp; 5 = Almost Always</div>
+
+    <div id="sa-questions"></div>
+
+    <div style="margin-top:1.5rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+      <button class="btn-primary" id="sa-submit-btn" onclick="submitSA()" disabled>Calculate My Scores</button>
+      <span class="progress-text" id="sa-submit-hint">Answer all 20 items to continue</span>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="sa-results">
+    <div class="results-header" id="sa-results-header">
+      <h2>Your Conflict Style Profile</h2>
+      <p>Based on your responses, here is how your five style scores compare:</p>
+      <div id="dominant-badge-area"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Score Chart</div>
+      <div class="card-subtitle">Scores range from 4–20. Higher scores indicate greater preference for that style.</div>
+      <div class="chart-container" id="sa-chart"></div>
+      <div class="score-legend">
+        <span>4–8 = Low preference</span>
+        <span>9–13 = Moderate preference</span>
+        <span>14–20 = High preference</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Style Interpretations</div>
+      <div class="card-subtitle">Your dominant style(s) are highlighted on the matrix and in the descriptions below. The two axes reflect how assertive and how cooperative each style is.</div>
+
+      <!-- 2×2 Matrix SVG -->
+      <div id="matrix-wrap" style="margin: 1.2rem 0 1.6rem;"></div>
+
+      <!-- Style description cards below matrix -->
+      <div class="style-cards-grid" id="sa-style-cards"></div>
+    </div>
+
+    <div style="margin-top:0.5rem;">
+      <button class="btn-secondary" onclick="resetSA()">↩ Retake Assessment</button>
+    </div>
+  </div>
+
+</div><!-- end panel-sa -->
+
+
+<!-- ══════════════════════════════════════════════
+     TAB 2 — SCENARIOS
+══════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-scen">
+
+  <div class="scen-intro">
+    <h2>The Contingency View of Conflict Management</h2>
+    <p>Unlike personal style, the <em>contingency view</em> holds that the most effective conflict-handling strategy depends on the situation. For each scenario below, read the setting carefully and rank the five response alternatives — marking your <strong>first choice (1)</strong> and <strong>second choice (2)</strong>. The rationale will be revealed after you submit.</p>
+  </div>
+
+  <div id="scen-completion-banner" class="completion-banner">
+    <h3>🎓 All Scenarios Completed!</h3>
+    <p>You have worked through all five scenarios. Review the answer guides above to compare your reasoning with the contingency model's recommendations.</p>
+  </div>
+
+  <div class="scenario-nav" id="scen-nav"></div>
+
+  <div id="scen-panels"></div>
+
+</div><!-- end panel-scen -->
+
+</main>
+
+<script>
+// ════════════════════════════════════════════
+//  DATA
+// ════════════════════════════════════════════
+
+const SA_QUESTIONS = [
+  "I went along with the other party's wishes rather than my own.",
+  "I compromised by accepting a middle ground solution.",
+  "I tried to creatively find the best solution for everyone.",
+  "I avoided differences of opinion as much as possible.",
+  "I pushed my own ideas and preferences.",
+  "I tried to make the dispute seem less important.",
+  "I accommodated the other party's wishes.",
+  "I did my best to get what I wanted.",
+  "I tried to figure out how to satisfy both my interests and the other party's.",
+  "I made sure that both sides gave in a little.",
+  "I worked toward a 50–50 compromise.",
+  "I fought for my own position.",
+  "I searched for a solution that satisfied both parties.",
+  "I delayed or avoided solving the disagreement.",
+  "I held my position.",
+  "I let the other side have its way.",
+  "I tried to settle the conflict with a half-way compromise.",
+  "I tried to find a solution that benefited both sides.",
+  "I avoided communicating with the people with whom I had the conflict.",
+  "I gave the other party what it wanted."
+];
+
+// Which questions map to each style (1-indexed)
+const SA_KEYS = {
+  Yielding:       [1, 7, 16, 20],
+  Compromising:   [2, 10, 11, 17],
+  Forcing:        [5, 8, 12, 15],
+  "Problem Solving": [3, 9, 13, 18],
+  Avoiding:       [4, 6, 14, 19]
+};
+
+const STYLE_COLORS = {
+  Yielding:          "#4a7c9c",
+  Compromising:      "#c9983a",
+  Forcing:           "#8b2c2c",
+  "Problem Solving": "#2d6a4f",
+  Avoiding:          "#6b5b95",
+  // Aliases used in altStyles labels
+  Accommodation:     "#4a7c9c",
+  Collaboration:     "#2d6a4f",
+  Competing:         "#8b2c2c",
+  Avoidance:         "#6b5b95"
+};
+
+const STYLE_DESCRIPTIONS = {
+  Yielding: "Giving in completely to the other side's wishes, with little or no attention to your own interests. Involves making unilateral concessions and offering help with no expectation of reciprocal help.",
+  Compromising: "Looking for a middle-ground position where your losses are offset by equally valued gains. Involves matching concessions and actively searching for a position between the two parties' interests.",
+  Forcing: "Trying to win the conflict at the other's expense. Relies on 'hard' influence tactics, particularly assertiveness, to get one's own way regardless of the other party's concerns.",
+  "Problem Solving": "Seeking a mutually beneficial solution for all parties. Requires information sharing so both parties can identify common ground and potential solutions that satisfy everyone's needs.",
+  Avoiding: "Smoothing over or sidestepping conflict situations altogether. Represents a low concern for both self and the other party; avoiders tend to suppress thinking about the conflict."
+};
+
+const SCENARIOS = [
+  {
+    title: "Scenario 1 — Tuition Reimbursement",
+    setting: `You are a manager in the accounting department of a large U.S. bank. One of your analysts, Jane Wilson, seeks tuition reimbursement for an evening MBA specialising in organisational behaviour. You approve it, but Kathy Gordon — the training and development manager — rejects it, arguing the coursework is not job-related. Both of you hold equal status. After further discussion, you are clearly at an impasse. You have other pressing demands on your time, and the school term is about to begin, making a timely resolution essential.`,
+    alternatives: [
+      "You go along with Kathy Gordon's view and advise Jane Wilson to select either accounting or finance as a major for her MBA.",
+      "You decide to withdraw from the situation completely, and tell Jane to work it out with Kathy Gordon on her own.",
+      "You decide to take the matter to those in higher management levels and argue forcefully for your point of view. You do everything in your power to ensure that a decision will be made in your favour.",
+      "You decide to meet Kathy Gordon halfway in order to reach an agreement. You advise Jane to pursue her MBA in accounting or finance, but also recommend she minor in organisational behaviour by taking electives in that field.",
+      "You decide to work more closely with Kathy Gordon by attempting to get a clear and flexible policy written that reflects both of your views. Of course, this will require a significant amount of your time."
+    ],
+    altStyles: ["Yielding", "Avoiding", "Forcing", "Compromising", "Problem Solving"],
+    correctAlt: 4,
+    correctStyle: "Compromise",
+    rationale: "This scenario involves moderate issue criticality for both parties, equal organisational power, no evidence of aggressive intent from the other party, and a pressing time constraint. These factors collectively favour a compromising strategy — one that finds a middle-ground solution acceptable to both parties without requiring extensive time investment.",
+    factors: ["Moderate issue criticality (both parties)", "Equal organisational power", "No aggressive intent", "Time constraint for resolution"]
+  },
+  {
+    title: "Scenario 2 — EEO Hiring Goals",
+    setting: `You are vice president of a division in a consumer products company. Your division has fallen behind on EEO hiring goals due to minority staff turnover. You believe hiring less-qualified candidates will weaken divisional performance. The EEO officer believes your criteria are too stringent and that failure to hire minority candidates damages the company both short- and long-term. Both of you have the company's best interests in mind and recognise a mutual interest in resolving the conflict.`,
+    alternatives: [
+      "You conclude that the whole problem is too complex an issue for you to handle right now. You put it on the 'back burner' and decide to reconsider the problem at a later date.",
+      "You believe that your view outweighs the perspective of the EEO officer. You decide to argue your position more vigorously and hope that your stance will sway the EEO officer to agree with your view.",
+      "You decide to accept the EEO officer's view. You agree to use less stringent selection criteria and thereby hire more minority employees.",
+      "You give in to the EEO officer somewhat by agreeing to relax your standards a little bit. This would allow slightly more minority hiring but could cause a small reduction in overall divisional performance.",
+      "You try and reach a consensus that addresses each of your concerns. You agree to work harder at hiring more minority applicants and request that the EEO officer agree to help find the most qualified minority candidates available."
+    ],
+    altStyles: ["Avoiding", "Forcing", "Yielding", "Compromising", "Problem Solving"],
+    correctAlt: 5,
+    correctStyle: "Collaboration (Problem Solving)",
+    rationale: "The central issue is of high criticality to both parties and to the organisation as a whole. Both parties hold relatively high and equal organisational power, and there is a moderate degree of aggressive intent from the EEO officer. The high stakes on both sides, combined with the mutual interest in a resolution, call for a collaborative problem-solving approach that fully addresses the concerns of each party.",
+    factors: ["High issue criticality (both parties + organisation)", "High and equal organisational power", "Moderate aggressive intent", "Mutual recognition of shared goals"]
+  },
+  {
+    title: "Scenario 3 — Missing Financial Data",
+    setting: `You are manager of financial reporting in a large insurance company, with a high degree of organisational influence due to your role. In two days, you must present to the Board of Directors, but the Claims Department manager, Bill Jones, refuses to supply critical data, citing competing priorities. He is unwilling to change his position despite your explanation. Bill has been known to take advantage of individuals who will not assert themselves, and you have higher organisational status than he does.`,
+    alternatives: [
+      "Accept the explanation from Bill Jones and try to get by without the figures by using your best judgement as to what they would be.",
+      "Tell Bill Jones that unless you have the data from his department on your desk by tomorrow morning, you will be forced to go over his head to compel him to give you the numbers.",
+      "Meet Bill Jones halfway by agreeing to receive part of the needed figures and using your own judgement on the others.",
+      "Try to get your presentation postponed until a later date, if possible.",
+      "Forget about the short-term need for information and try to achieve a longer-term solution, such as adjusting the reporting schedule to better accommodate your mutual needs."
+    ],
+    altStyles: ["Yielding", "Forcing", "Compromising", "Avoiding", "Problem Solving"],
+    correctAlt: 2,
+    correctStyle: "Forcing (Competing)",
+    rationale: "The issue is of high criticality to the individual, who also holds moderate-to-high organisational power compared to Bill Jones's lower power. Crucially, there is clear aggressive intent from the opposing party. These situational factors — high personal stakes, power advantage, and a counterpart willing to exploit passivity — make a competitive/forcing strategy the most appropriate choice.",
+    factors: ["High issue criticality (for you)", "Power advantage over opposing party", "Clear aggressive intent from opposing party", "Tight time deadline (24 hours)"]
+  },
+  {
+    title: "Scenario 4 — Raw Material Packaging",
+    setting: `You are production manager at a building products company. Ted Smith, the materials handling manager, requests that you accept raw materials in 100-pound sacks rather than the 50-pound bags you currently receive, because new machinery makes the change necessary for his operation. Accepting will cause only minor, temporary disruption in your production process. You value your long-term working relationship with Ted, and you know you will need his help for a special material requirement in about two months. Ted also holds influence at higher levels of the organisation.`,
+    alternatives: [
+      "Agree to accept the raw material in the different format.",
+      "Refuse to accept the material in the new format because it would cause a disruption in your operation.",
+      "Propose a solution where you accept material in the new format during the first shift, but not during the second and third.",
+      "Tell Ted Smith that you do not wish to deal with the issue at this time, but that you will consider his request and get back to him at a later date.",
+      "You decide to tell Ted Smith of your concern regarding his failure to consult with you before installing new equipment. You inform him that you wish to find longer-term solutions to the conflict between you."
+    ],
+    altStyles: ["Yielding", "Forcing", "Compromising", "Avoiding", "Problem Solving"],
+    correctAlt: 1,
+    correctStyle: "Accommodation (Yielding)",
+    rationale: "The central issue is highly critical to the other party but of little real consequence to you (only minor, temporary disruption). There is no evidence of aggressive intent, and the other party holds higher organisational power. Maintaining the working relationship is also of strategic value given your upcoming need for Ted's cooperation. These factors make accommodation — giving in to the other's wishes — the most appropriate response.",
+    factors: ["Issue is high criticality to other party, low to you", "No aggressive intent", "Other party holds higher organisational power", "Long-term relationship value and reciprocity"]
+  },
+  {
+    title: "Scenario 5 — Secretarial Lunch Hours",
+    setting: `You are supervisor of the compensation and benefits section in a pharmaceutical company's HR department. A disagreement has arisen with Beth Hanson (training and development supervisor) over when shared secretarial staff should take their lunch break. Beth wants lunches an hour later; the secretaries — and your staff — prefer the current time. At this moment, you are consumed by preparation for a critical dental insurance provider meeting in two days, and this dispute is a distraction from that priority.`,
+    alternatives: [
+      "Take some time over the next day and propose a solution whereby three days a week the secretaries take their lunch at the earlier time and two days at the later.",
+      "Tell Beth Hanson you will deal with the matter in a few days, after you have addressed the more pressing issues.",
+      "Let Beth Hanson have her way by agreeing to a later lunch hour for the secretarial staff.",
+      "Flat out tell Beth Hanson that you will not agree to a change in the secretaries' lunchtime.",
+      "Devote more time to the issue. Attempt to achieve a broad-based consensus with Beth Hanson that meets her needs as well as yours and those of the secretaries."
+    ],
+    altStyles: ["Compromising", "Avoiding", "Yielding", "Forcing", "Problem Solving"],
+    correctAlt: 2,
+    correctStyle: "Avoidance",
+    rationale: "The central issue is not critical to either party — this is a relatively minor scheduling dispute. Neither party displays aggressive intent, and both hold relatively low organisational power in this context. With a genuinely more important task demanding your attention immediately, temporarily deferring this low-stakes conflict is entirely appropriate. Avoidance is not always passive; here it is a deliberate prioritisation.",
+    factors: ["Low issue criticality (both parties)", "No aggressive intent", "Low organisational power (both sides)", "More pressing competing priority exists"]
+  }
+];
+
+// ════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════
+let saAnswers = {};
+let scenChoices = {}; // scenChoices[scenIdx] = { first: altIdx|null, second: altIdx|null }
+let scenSubmitted = {};
+
+// ════════════════════════════════════════════
+//  TAB SWITCHING
+// ════════════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// ════════════════════════════════════════════
+//  SELF-ASSESSMENT BUILD
+// ════════════════════════════════════════════
+function buildSA() {
+  const container = document.getElementById('sa-questions');
+  const labels = ['Rarely/<br>Never', 'Seldom', 'Some-<br>times', 'Often', 'Almost<br>Always'];
+  let html = '';
+  SA_QUESTIONS.forEach((q, i) => {
+    const qNum = i + 1;
+    html += `<div class="question-item" id="qi-${qNum}">
+      <div class="q-text"><span class="q-num">${qNum}.</span> ${q}</div>
+      <div class="likert-row">
+        <span class="likert-label">Rarely/Never</span>
+        <div class="likert-options">`;
+    for (let v = 1; v <= 5; v++) {
+      html += `<div class="likert-opt">
+        <input type="radio" name="sa_q${qNum}" id="sa_q${qNum}_v${v}" value="${v}" onchange="recordSA(${qNum}, ${v})">
+        <label for="sa_q${qNum}_v${v}">
+          <div class="dot">${v}</div>
+        </label>
+      </div>`;
+    }
+    html += `</div>
+        <span class="likert-label right">Almost Always</span>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function recordSA(qNum, val) {
+  saAnswers[qNum] = val;
+  updateSAProgress();
+}
+
+function updateSAProgress() {
+  const count = Object.keys(saAnswers).length;
+  const pct = (count / 20) * 100;
+  document.getElementById('sa-progress-count').textContent = `${count} / 20 answered`;
+  document.getElementById('sa-progress-fill').style.width = pct + '%';
+  const btn = document.getElementById('sa-submit-btn');
+  const hint = document.getElementById('sa-submit-hint');
+  if (count === 20) {
+    btn.disabled = false;
+    hint.textContent = 'All items answered — ready to score!';
+  } else {
+    btn.disabled = true;
+    hint.textContent = `${20 - count} item(s) remaining`;
+  }
+}
+
+function submitSA() {
+  // Calculate scores
+  const scores = {};
+  for (const [style, qs] of Object.entries(SA_KEYS)) {
+    scores[style] = qs.reduce((sum, q) => sum + (saAnswers[q] || 0), 0);
+  }
+
+  // Find dominant style(s)
+  const maxScore = Math.max(...Object.values(scores));
+  const dominant = Object.entries(scores).filter(([,v]) => v === maxScore).map(([k]) => k);
+
+  // Show badge
+  const badgeArea = document.getElementById('dominant-badge-area');
+  badgeArea.innerHTML = dominant.map(d => `<span class="dominant-badge">★ ${d}</span>`).join(' ');
+
+  // Build chart
+  const chartEl = document.getElementById('sa-chart');
+  let chartHtml = '<div class="chart-container">';
+  const styleOrder = ['Problem Solving', 'Compromising', 'Yielding', 'Forcing', 'Avoiding'];
+  styleOrder.forEach(style => {
+    const score = scores[style];
+    const pct = ((score - 4) / 16) * 100; // 4 is min, 20 is max
+    const color = STYLE_COLORS[style];
+    chartHtml += `<div class="chart-bar-row">
+      <div class="bar-label">${style}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%; background:${color};">${score >= 8 ? score : ''}</div>
+      </div>
+      <div class="bar-score">${score}</div>
+    </div>`;
+  });
+  chartHtml += '</div>';
+  chartEl.innerHTML = chartHtml;
+
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.bar-fill').forEach(b => {
+      const w = b.style.width;
+      b.style.width = '0%';
+      requestAnimationFrame(() => { b.style.width = w; });
+    });
+  }, 50);
+
+  // ── 2×2 Matrix SVG ──
+  // Layout: Assertive (Y) vs Cooperative (X)
+  // Quadrants: TL=Forcing, TR=Problem Solving, BL=Avoiding, BR=Yielding
+  // Centre: Compromising
+  const MATRIX_CONFIG = {
+    'Forcing':           { qx: 0, qy: 0, color: '#b94040', label: 'Forcing\n(Competing)',   axes: 'High Assertive\nLow Cooperative'  },
+    'Problem Solving':   { qx: 1, qy: 0, color: '#2d6a4f', label: 'Problem\nSolving',       axes: 'High Assertive\nHigh Cooperative' },
+    'Avoiding':          { qx: 0, qy: 1, color: '#4a6fa5', label: 'Avoiding',               axes: 'Low Assertive\nLow Cooperative'   },
+    'Yielding':          { qx: 1, qy: 1, color: '#b07a20', label: 'Yielding\n(Accommodating)',axes: 'Low Assertive\nHigh Cooperative' },
+    'Compromising':      { qx: -1, qy: -1, color: '#6b5b95', label: 'Compromising',          axes: 'Moderate both'                   }
+  };
+
+  const W = 560, H = 480;
+  const PAD = 52, AXIS_W = 18;
+  const gridX = PAD + AXIS_W, gridY = PAD;
+  const gridW = W - gridX - 16, gridH = H - gridY - PAD - AXIS_W;
+  const qW = gridW / 2, qH = gridH / 2;
+  const cx = gridX + qW, cy = gridY + qH; // grid centre
+
+  function quadrantRect(qx, qy) {
+    return { x: gridX + qx * qW, y: gridY + qy * qH, w: qW, h: qH };
+  }
+
+  let svgParts = [`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="'Source Serif 4', Georgia, serif">`];
+
+  // White background
+  svgParts.push(`<rect width="${W}" height="${H}" fill="#f7f3ec" rx="10"/>`);
+
+  // Draw 4 quadrant backgrounds
+  Object.entries(MATRIX_CONFIG).forEach(([style, cfg]) => {
+    if (cfg.qx < 0) return; // skip Compromising
+    const r = quadrantRect(cfg.qx, cfg.qy);
+    const isDom = dominant.includes(style);
+    const opacity = isDom ? 0.92 : 0.28;
+    const strokeW = isDom ? 3 : 1.5;
+    const strokeCol = isDom ? cfg.color : '#c8bfb0';
+    svgParts.push(`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${cfg.color}" fill-opacity="${opacity}" stroke="${strokeCol}" stroke-width="${strokeW}" rx="4"/>`);
+
+    // Dominant glow ring
+    if (isDom) {
+      svgParts.push(`<rect x="${r.x-2}" y="${r.y-2}" width="${r.w+4}" height="${r.h+4}" fill="none" stroke="${cfg.color}" stroke-width="3" stroke-opacity="0.35" rx="6"/>`);
+    }
+  });
+
+  // Compromising centre box
+  const compCfg = MATRIX_CONFIG['Compromising'];
+  const compIsDom = dominant.includes('Compromising');
+  const compW = qW * 0.56, compH = qH * 0.44;
+  const compX = cx - compW / 2, compY = cy - compH / 2;
+  svgParts.push(`<rect x="${compX}" y="${compY}" width="${compW}" height="${compH}"
+    fill="${compIsDom ? compCfg.color : '#fff'}"
+    stroke="${compCfg.color}" stroke-width="${compIsDom ? 3 : 2}"
+    stroke-dasharray="${compIsDom ? '0' : '6 3'}"
+    rx="6"
+    filter="${compIsDom ? 'url(#shadow)' : ''}"/>`);
+
+  // ★ dominant star markers in quadrant corners
+  Object.entries(MATRIX_CONFIG).forEach(([style, cfg]) => {
+    if (!dominant.includes(style)) return;
+    if (cfg.qx < 0) return;
+    const r = quadrantRect(cfg.qx, cfg.qy);
+    const sx = r.x + r.w - 18, sy = r.y + 18;
+    svgParts.push(`<text x="${sx}" y="${sy}" text-anchor="middle" dominant-baseline="middle" font-size="16" fill="#fff">★</text>`);
+  });
+  if (compIsDom) {
+    svgParts.push(`<text x="${compX + compW - 14}" y="${compY + 14}" text-anchor="middle" dominant-baseline="middle" font-size="14" fill="${compCfg.color}">★</text>`);
+  }
+
+  // Quadrant labels
+  Object.entries(MATRIX_CONFIG).forEach(([style, cfg]) => {
+    if (cfg.qx < 0) return;
+    const r = quadrantRect(cfg.qx, cfg.qy);
+    const isDom = dominant.includes(style);
+    const lx = r.x + r.w / 2;
+    const ly = r.y + r.h / 2;
+    const lines = cfg.label.split('\n');
+    const textCol = isDom ? '#fff' : '#1c1c2e';
+    const fSize = isDom ? 15 : 13.5;
+    const fWeight = isDom ? 'bold' : '600';
+    const lineH = fSize * 1.35;
+    const totalH = lines.length * lineH;
+    lines.forEach((line, li) => {
+      svgParts.push(`<text x="${lx}" y="${ly - totalH/2 + li * lineH + lineH/2}"
+        text-anchor="middle" dominant-baseline="middle"
+        font-size="${fSize}" font-weight="${fWeight}"
+        fill="${textCol}" opacity="${isDom ? 1 : 0.75}">${line}</text>`);
+    });
+
+    // Score bubble
+    const scoreVal = scores[style];
+    const bx = r.x + r.w / 2;
+    const by = ly + totalH / 2 + 14;
+    const bFill = isDom ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.55)';
+    const bTextCol = cfg.color;
+    svgParts.push(`<rect x="${bx-20}" y="${by-10}" width="40" height="20" rx="10" fill="${bFill}"/>`);
+    svgParts.push(`<text x="${bx}" y="${by+1}" text-anchor="middle" dominant-baseline="middle"
+      font-size="11" font-weight="bold" fill="${bTextCol}">${scoreVal}/20</text>`);
+  });
+
+  // Compromising label
+  {
+    const lx = compX + compW / 2;
+    const textCol = compIsDom ? '#fff' : compCfg.color;
+    svgParts.push(`<text x="${lx}" y="${compY + compH/2 - 8}" text-anchor="middle" dominant-baseline="middle"
+      font-size="13" font-weight="bold" fill="${textCol}">Compromising</text>`);
+    const sv = scores['Compromising'];
+    svgParts.push(`<text x="${lx}" y="${compY + compH/2 + 10}" text-anchor="middle" dominant-baseline="middle"
+      font-size="11" fill="${textCol}" opacity="0.85">${sv}/20</text>`);
+  }
+
+  // Grid dividing lines
+  svgParts.push(`<line x1="${cx}" y1="${gridY}" x2="${cx}" y2="${gridY + gridH}" stroke="#0f1f3d" stroke-width="2" opacity="0.25"/>`);
+  svgParts.push(`<line x1="${gridX}" y1="${cy}" x2="${gridX + gridW}" y2="${cy}" stroke="#0f1f3d" stroke-width="2" opacity="0.25"/>`);
+
+  // ── Axes ──
+  // Y axis (Assertive) — left side
+  svgParts.push(`<defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0f1f3d" opacity="0.6"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f1f3d" flood-opacity="0.22"/>
+    </filter>
+  </defs>`);
+
+  // Y arrow (assertive) — double-headed
+  const axY1 = gridY + gridH + 6, axY2 = gridY - 6;
+  const axX = gridX - 10;
+  svgParts.push(`<line x1="${axX}" y1="${axY1}" x2="${axX}" y2="${axY2 + 8}" stroke="#0f1f3d" stroke-width="2" opacity="0.55" marker-end="url(#ah)"/>`);
+  svgParts.push(`<line x1="${axX}" y1="${axY1 - 8}" x2="${axX}" y2="${axY1}" stroke="#0f1f3d" stroke-width="2" opacity="0.55" marker-start="url(#ah)"/>`);
+
+  // Y labels
+  svgParts.push(`<text transform="rotate(-90, ${axX - 10}, ${gridY + gridH/2})" x="${axX - 10}" y="${gridY + gridH/2}"
+    text-anchor="middle" font-size="12" font-weight="bold" fill="#0f1f3d" opacity="0.7" letter-spacing="0.08em">ASSERTIVE</text>`);
+  svgParts.push(`<text x="${axX - 26}" y="${gridY + 10}" text-anchor="middle" font-size="10" fill="#0f1f3d" opacity="0.5">HIGH</text>`);
+  svgParts.push(`<text x="${axX - 26}" y="${gridY + gridH - 4}" text-anchor="middle" font-size="10" fill="#0f1f3d" opacity="0.5">LOW</text>`);
+
+  // X arrow (cooperative) — double-headed
+  const axXy = gridY + gridH + 10;
+  svgParts.push(`<line x1="${gridX - 6}" y1="${axXy}" x2="${gridX + gridW + 6}" y2="${axXy}" stroke="#0f1f3d" stroke-width="2" opacity="0.55" marker-end="url(#ah)"/>`);
+  svgParts.push(`<line x1="${gridX + 14}" y1="${axXy}" x2="${gridX}" y2="${axXy}" stroke="#0f1f3d" stroke-width="2" opacity="0.55" marker-start="url(#ah)"/>`);
+
+  // X labels
+  svgParts.push(`<text x="${gridX + gridW/2}" y="${axXy + 18}"
+    text-anchor="middle" font-size="12" font-weight="bold" fill="#0f1f3d" opacity="0.7" letter-spacing="0.08em">COOPERATIVE</text>`);
+  svgParts.push(`<text x="${gridX + 4}" y="${axXy + 14}" text-anchor="start" font-size="10" fill="#0f1f3d" opacity="0.5">LOW</text>`);
+  svgParts.push(`<text x="${gridX + gridW - 4}" y="${axXy + 14}" text-anchor="end" font-size="10" fill="#0f1f3d" opacity="0.5">HIGH</text>`);
+
+  svgParts.push(`</svg>`);
+  document.getElementById('matrix-wrap').innerHTML = svgParts.join('\n');
+
+  // ── Style description cards ──
+  const CARD_ACCENTS = {
+    'Forcing': '#b94040',
+    'Problem Solving': '#2d6a4f',
+    'Avoiding': '#4a6fa5',
+    'Yielding': '#b07a20',
+    'Compromising': '#6b5b95'
+  };
+  const cardsEl = document.getElementById('sa-style-cards');
+  let cardsHtml = '';
+  styleOrder.forEach(style => {
+    const isDom = dominant.includes(style);
+    const accent = CARD_ACCENTS[style];
+    const domStyle = isDom ? `style="--card-accent:${accent}; border-left: 4px solid ${accent};"` : '';
+    cardsHtml += `<div class="style-card ${isDom ? 'dominant' : ''}" ${domStyle}>
+      <div class="style-card-name">
+        ${style}
+        ${isDom ? '<span class="dominant-star">★ Dominant</span>' : ''}
+        <span class="style-score-chip">${scores[style]}</span>
+      </div>
+      <div class="style-card-desc">${STYLE_DESCRIPTIONS[style]}</div>
+    </div>`;
+  });
+  cardsEl.innerHTML = cardsHtml;
+
+  // Show results
+  document.getElementById('sa-results').classList.add('visible');
+  document.getElementById('sa-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetSA() {
+  saAnswers = {};
+  document.querySelectorAll('[name^="sa_q"]').forEach(r => r.checked = false);
+  document.getElementById('sa-results').classList.remove('visible');
+  document.getElementById('matrix-wrap').innerHTML = '';
+  document.getElementById('sa-style-cards').innerHTML = '';
+  updateSAProgress();
+  document.getElementById('sa-progress-wrap').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ════════════════════════════════════════════
+//  SCENARIOS BUILD
+// ════════════════════════════════════════════
+function buildScenarios() {
+  const navEl = document.getElementById('scen-nav');
+  const panelsEl = document.getElementById('scen-panels');
+
+  SCENARIOS.forEach((scen, i) => {
+    scenChoices[i] = { first: null, second: null };
+
+    // Nav button
+    const navBtn = document.createElement('button');
+    navBtn.className = 'scen-nav-btn' + (i === 0 ? ' active' : '');
+    navBtn.id = `scen-nav-${i}`;
+    navBtn.textContent = `Scenario ${i + 1}`;
+    navBtn.onclick = () => showScenario(i);
+    navEl.appendChild(navBtn);
+
+    // Panel
+    let altsHtml = scen.alternatives.map((alt, ai) => `
+      <div class="alt-option" id="scen${i}-alt${ai}" onclick="selectScenAlt(${i}, ${ai})">
+        <div class="alt-radio"></div>
+        <div>
+          <div class="alt-text">${ai + 1}. ${alt}</div>
+          <div class="alt-rank" id="scen${i}-alt${ai}-rank"></div>
+        </div>
+      </div>`).join('');
+
+    const panel = document.createElement('div');
+    panel.className = 'scenario-panel' + (i === 0 ? ' active' : '');
+    panel.id = `scen-panel-${i}`;
+    panel.innerHTML = `
+      <div class="card">
+        <div class="card-title">${scen.title}</div>
+        <div class="card-subtitle">Read the scenario carefully, then select your 1st and 2nd choice responses.</div>
+        <div class="setting-box">
+          <div class="setting-label">Setting</div>
+          ${scen.setting}
+        </div>
+        <div class="alternatives-title">Action Alternatives</div>
+        ${altsHtml}
+
+        <div class="scen-actions">
+          <button class="btn-primary" id="scen${i}-submit" onclick="submitScenario(${i})" disabled>Submit My Choices</button>
+          <span class="progress-text" id="scen${i}-hint">Select your 1st choice, then your 2nd choice</span>
+        </div>
+
+        <div class="answer-reveal" id="scen${i}-reveal">
+          <div class="answer-header">
+            <div class="answer-icon">📋</div>
+            <div class="answer-title">Answer Guide</div>
+          </div>
+          <div class="answer-correct">
+            <div class="answer-correct-label">Most Appropriate Strategy</div>
+            <div class="answer-correct-text">${scen.correctStyle} — Alternative ${scen.correctAlt}</div>
+          </div>
+          <div class="answer-rationale">
+            <div class="rationale-label">Rationale</div>
+            <p>${scen.rationale}</p>
+            <div class="factor-tags">
+              ${scen.factors.map(f => `<span class="factor-tag">${f}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    panelsEl.appendChild(panel);
+  });
+}
+
+function showScenario(idx) {
+  document.querySelectorAll('.scenario-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.scen-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`scen-panel-${idx}`).classList.add('active');
+  const navBtn = document.getElementById(`scen-nav-${idx}`);
+  navBtn.classList.add('active');
+}
+
+function selectScenAlt(scenIdx, altIdx) {
+  if (scenSubmitted[scenIdx]) return;
+
+  const choices = scenChoices[scenIdx];
+  const el = document.getElementById(`scen${scenIdx}-alt${altIdx}`);
+
+  // Deselect if already chosen
+  if (choices.first === altIdx) {
+    choices.first = choices.second;
+    choices.second = null;
+  } else if (choices.second === altIdx) {
+    choices.second = null;
+  } else if (choices.first === null) {
+    choices.first = altIdx;
+  } else if (choices.second === null) {
+    choices.second = altIdx;
+  } else {
+    // Both filled — replace second with new, shift
+    choices.second = altIdx;
+  }
+
+  renderScenChoices(scenIdx);
+}
+
+function renderScenChoices(scenIdx) {
+  const choices = scenChoices[scenIdx];
+  const scen = SCENARIOS[scenIdx];
+
+  scen.alternatives.forEach((_, ai) => {
+    const el = document.getElementById(`scen${scenIdx}-alt${ai}`);
+    const rankEl = document.getElementById(`scen${scenIdx}-alt${ai}-rank`);
+    el.classList.remove('selected');
+    rankEl.innerHTML = '';
+
+    if (choices.first === ai) {
+      el.classList.add('selected');
+      rankEl.innerHTML = '<span class="choice-badge badge-1st">1st Choice</span>';
+    } else if (choices.second === ai) {
+      el.classList.add('selected');
+      rankEl.innerHTML = '<span class="choice-badge badge-2nd">2nd Choice</span>';
+    }
+  });
+
+  const submitBtn = document.getElementById(`scen${scenIdx}-submit`);
+  const hint = document.getElementById(`scen${scenIdx}-hint`);
+
+  if (choices.first !== null && choices.second !== null) {
+    submitBtn.disabled = false;
+    hint.textContent = 'Both choices selected — ready to submit!';
+  } else if (choices.first !== null) {
+    submitBtn.disabled = true;
+    hint.textContent = 'Now select your 2nd choice';
+  } else {
+    submitBtn.disabled = true;
+    hint.textContent = 'Select your 1st choice, then your 2nd choice';
+  }
+}
+
+function submitScenario(scenIdx) {
+  scenSubmitted[scenIdx] = true;
+  const scen = SCENARIOS[scenIdx];
+  const choices = scenChoices[scenIdx];
+
+  // Disable all options and reveal style labels
+  scen.alternatives.forEach((_, ai) => {
+    const el = document.getElementById(`scen${scenIdx}-alt${ai}`);
+    el.classList.add('disabled', 'revealed');
+
+    // Inject style pill into the rank area
+    const rankEl = document.getElementById(`scen${scenIdx}-alt${ai}-rank`);
+    const styleName = scen.altStyles[ai];
+    const styleColor = STYLE_COLORS[styleName] || STYLE_COLORS['Problem Solving'];
+
+    // Keep existing 1st/2nd badge, append style pill
+    const currentHtml = rankEl.innerHTML;
+    rankEl.innerHTML = currentHtml +
+      `<span class="alt-style-pill" style="color:${styleColor}; border-color:${styleColor};">${styleName}</span>`;
+  });
+
+  // Disable submit
+  document.getElementById(`scen${scenIdx}-submit`).disabled = true;
+  document.getElementById(`scen${scenIdx}-hint`).textContent = 'Submitted ✓';
+
+  // Build "Your Choices" comparison block
+  const firstStyle  = scen.altStyles[choices.first];
+  const secondStyle = scen.altStyles[choices.second];
+  const correctAltIdx = scen.correctAlt - 1; // correctAlt is 1-indexed
+  const correctStyle  = scen.altStyles[correctAltIdx];
+
+  const firstMatch  = choices.first  === correctAltIdx;
+  const secondMatch = choices.second === correctAltIdx;
+
+  const yourChoicesHtml = `
+    <div class="your-choices-box">
+      <div class="your-choices-label">Your Choices vs. Recommended Strategy</div>
+      <div class="your-choices-rows">
+        <div class="your-choice-row">
+          <span class="your-choice-rank">1st Choice</span>
+          <span class="your-choice-style" style="color:${STYLE_COLORS[firstStyle] || '#333'}">${firstStyle}</span>
+          <span class="your-choice-altnum">(Alternative ${choices.first + 1})</span>
+          <span class="match-icon">${firstMatch ? '✅' : ''}</span>
+        </div>
+        <div class="your-choice-row">
+          <span class="your-choice-rank">2nd Choice</span>
+          <span class="your-choice-style" style="color:${STYLE_COLORS[secondStyle] || '#333'}">${secondStyle}</span>
+          <span class="your-choice-altnum">(Alternative ${choices.second + 1})</span>
+          <span class="match-icon">${secondMatch ? '✅' : ''}</span>
+        </div>
+      </div>
+    </div>`;
+
+  // Insert your-choices block before the answer-correct block inside the reveal
+  const revealEl = document.getElementById(`scen${scenIdx}-reveal`);
+  const answerCorrectEl = revealEl.querySelector('.answer-correct');
+  answerCorrectEl.insertAdjacentHTML('beforebegin', yourChoicesHtml);
+
+  revealEl.classList.add('visible');
+
+  // Mark nav button as completed
+  const navBtn = document.getElementById(`scen-nav-${scenIdx}`);
+  navBtn.classList.add('completed');
+
+  // Check if all done
+  if (Object.keys(scenSubmitted).length === SCENARIOS.length) {
+    document.getElementById('scen-completion-banner').classList.add('visible');
+  }
+
+  // Scroll to reveal
+  document.getElementById(`scen${scenIdx}-reveal`).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════
+buildSA();
+buildScenarios();
+</script>
+</body>
+</html>
